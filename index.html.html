@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RIDA TRD Checklist</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Allura&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg-gradient, linear-gradient(to bottom right, #f8fafc, #e2e8f0));
+      min-height: 100vh;
+      padding: 20px;
+      transition: background 0.3s ease;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: var(--container-bg, white);
+      border-radius: 16px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      transition: background 0.3s ease;
+    }
+
+    .banner {
+      position: relative;
+      height: 200px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+
+    .banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+
+    .banner.has-gradient {
+      background: var(--banner-gradient, linear-gradient(135deg, #667eea 0%, #764ba2 100%));
+    }
+
+    .banner-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.6), transparent);
+    }
+
+    .banner h1 {
+      position: absolute;
+      bottom: 50%;
+      left: 50%;
+      transform: translate(-50%, 50%);
+      color: var(--text-color, white);
+      font-size: 60px;
+      font-weight: normal;
+      letter-spacing: 4px;
+      transition: color 0.3s ease;
+      font-family: 'Allura', cursive;
+      text-shadow: 4px 4px 8px rgba(0, 0, 0, 0.5);
+      white-space: nowrap;
+    }
+
+    .banner .badge {
+      position: absolute;
+      top: 16px;
+      right: 24px;
+      background: rgba(0, 0, 0, 0.3);
+      backdrop-filter: blur(10px);
+      color: var(--text-color, white);
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    .banner-edit {
+      position: absolute;
+      top: 16px;
+      left: 24px;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(10px);
+      color: white;
+      border: none;
+      padding: 8px;
+      border-radius: 50%;
+      cursor: pointer;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .banner:hover .banner-edit {
+      opacity: 1;
+    }
+
+    .banner-edit:hover {
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    .banner-form {
+      padding: 16px;
+      background: var(--form-bg, #f1f5f9);
+      border-bottom: 1px solid var(--form-border, #e2e8f0);
+      transition: all 0.3s ease;
+    }
+
+    .banner-form label {
+      display: block;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--form-label, #475569);
+      margin-bottom: 8px;
+      transition: color 0.3s ease;
+    }
+
+    .banner-form input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--form-input-border, #cbd5e1);
+      border-radius: 8px;
+      font-size: 14px;
+      margin-bottom: 12px;
+      background: var(--form-input-bg, white);
+      color: var(--form-input-text, #1e293b);
+      transition: all 0.3s ease;
+    }
+
+    .banner-form input:focus {
+      outline: none;
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    }
+    
+    .banner-form small {
+      display: block;
+      color: var(--form-small, #64748b);
+      font-size: 12px;
+      margin-bottom: 12px;
+      transition: color 0.3s ease;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-primary {
+      background: #3b82f6;
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #2563eb;
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: #475569;
+    }
+
+    .btn-secondary:hover {
+      background: #cbd5e1;
+    }
+
+    .content {
+      padding: 32px;
+    }
+
+    .stats {
+      background: var(--stats-bg, #f8fafc);
+      border: 1px solid var(--stats-border, #e2e8f0);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 32px;
+      transition: all 0.3s ease;
+    }
+
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .stat-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .stat-label {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--stat-label, #475569);
+      transition: color 0.3s ease;
+    }
+
+    .stat-value {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--stat-value, #64748b);
+      transition: color 0.3s ease;
+    }
+
+    .stat-value.complete {
+      color: #16a34a;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 4px;
+      overflow: hidden;
+      margin: 12px 0;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: #3b82f6;
+      transition: width 0.3s ease;
+    }
+
+    .progress-fill.complete {
+      background: #16a34a;
+    }
+
+    .section {
+      margin-bottom: 32px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--section-title, #1e293b);
+      padding-bottom: 8px;
+      border-bottom: 2px solid #ef4444;
+      transition: color 0.3s ease;
+    }
+
+    .section.optional .section-title {
+      border-bottom-color: #3b82f6;
+    }
+
+    .add-btn {
+      background: none;
+      border: none;
+      color: #ef4444;
+      cursor: pointer;
+      padding: 8px;
+      border-radius: 8px;
+      transition: background 0.2s;
+    }
+
+    .section.optional .add-btn {
+      color: #3b82f6;
+    }
+
+    .add-btn:hover {
+      background: #fee2e2;
+    }
+
+    .section.optional .add-btn:hover {
+      background: #dbeafe;
+    }
+
+    .add-form {
+      background: var(--add-form-bg, #fee2e2);
+      border: 1px solid var(--add-form-border, #fecaca);
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+      transition: all 0.3s ease;
+    }
+
+    .section.optional .add-form {
+      background: var(--add-form-bg-optional, #dbeafe);
+      border-color: var(--add-form-border-optional, #bfdbfe);
+    }
+
+    .add-form input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #f87171;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      font-size: 16px;
+      background: var(--add-input-bg, white);
+      color: var(--add-input-text, #1e293b);
+      transition: all 0.3s ease;
+    }
+
+    .section.optional .add-form input {
+      border-color: #60a5fa;
+    }
+
+    .add-form input:focus {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+    }
+
+    .section.optional .add-form input:focus {
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    }
+
+    .add-form .btn-primary {
+      width: 100%;
+      background: #ef4444;
+    }
+
+    .section.optional .add-form .btn-primary {
+      background: #3b82f6;
+    }
+
+    .add-form .btn-primary:hover {
+      background: #dc2626;
+    }
+
+    .section.optional .add-form .btn-primary:hover {
+      background: #2563eb;
+    }
+
+    .item-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 12px;
+      border-radius: 8px;
+      transition: background 0.2s;
+    }
+
+    .item:hover {
+      background: var(--item-hover, #f8fafc);
+    }
+
+    .item label {
+      flex: 1;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .checkbox-icon {
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .item-text {
+      flex: 1;
+      font-size: 16px;
+      line-height: 1.5;
+      color: var(--item-text, #1e293b);
+      transition: color 0.3s ease;
+    }
+
+    .item-text.checked {
+      color: var(--item-text-checked, #64748b);
+      text-decoration: line-through;
+    }
+
+    .delete-btn {
+      background: none;
+      border: none;
+      color: #ef4444;
+      cursor: pointer;
+      padding: 4px;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .item:hover .delete-btn {
+      opacity: 1;
+    }
+
+    .delete-btn:hover {
+      background: #fee2e2;
+      border-radius: 4px;
+    }
+
+    .reset-btn {
+      width: 100%;
+      padding: 14px;
+      background: var(--reset-btn-bg, #f1f5f9);
+      color: var(--reset-btn-text, #475569);
+      border: none;
+      border-radius: 8px;
+      font-weight: 500;
+      cursor: pointer;
+      margin-top: 24px;
+      transition: all 0.2s;
+    }
+
+    .reset-btn:hover {
+      background: var(--reset-btn-hover, #cbd5e1);
+    }
+
+    .success-message {
+      background: #dcfce7;
+      border: 1px solid #bbf7d0;
+      color: #166534;
+      padding: 16px;
+      border-radius: 8px;
+      text-align: center;
+      font-weight: 500;
+      margin-top: 24px;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    input[type="checkbox"] {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Bannière -->
+    <div class="banner has-gradient" id="banner">
+      <div class="banner-overlay"></div>
+      <h1 id="bannerTitle">STAYFOCUSED</h1>
+      <div class="badge" id="bannerBadge">RIDA TRD</div>
+      <button class="banner-edit" id="editBannerBtn" title="Changer la bannière">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+          <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+        </svg>
+      </button>
+      <button class="banner-edit" id="toggleDarkMode" title="Mode sombre" style="left: 70px;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Formulaire bannière -->
+    <div id="bannerForm" class="banner-form hidden">
+      <label>🎨 Personnalisation</label>
+      
+      <input type="text" id="titleInput" placeholder="Titre principal (ex: STAYFOCUSED)" style="margin-bottom: 8px;">
+      <input type="text" id="badgeInput" placeholder="Badge (ex: RIDA TRD)" style="margin-bottom: 16px;">
+      
+      <div style="margin-bottom: 16px;">
+        <small style="display: block; margin-bottom: 8px; font-weight: 600; color: #475569;">Couleur de la bannière</small>
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;">
+          <button class="btn btn-secondary" style="padding: 8px; height: 60px; position: relative; overflow: hidden;" onclick="selectBanner('gradient1')">
+            <div style="position: absolute; inset: 0; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);"></div>
+            <span style="position: relative; color: white; font-weight: bold; text-shadow: 0 2px 4px rgba(0,0,0,0.3);">Violet</span>
+          </button>
+          <button class="btn btn-secondary" style="padding: 8px; height: 60px; position: relative; overflow: hidden;" onclick="selectBanner('gradient2')">
+            <div style="position: absolute; inset: 0; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);"></div>
+            <span style="position: relative; color: white; font-weight: bold; text-shadow: 0 2px 4px rgba(0,0,0,0.3);">Rose</span>
+          </button>
+          <button class="btn btn-secondary" style="padding: 8px; height: 60px; position: relative; overflow: hidden;" onclick="selectBanner('gradient3')">
+            <div style="position: absolute; inset: 0; background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);"></div>
+            <span style="position: relative; color: white; font-weight: bold; text-shadow: 0 2px 4px rgba(0,0,0,0.3);">Bleu</span>
+          </button>
+          <button class="btn btn-secondary" style="padding: 8px; height: 60px; position: relative; overflow: hidden;" onclick="selectBanner('gradient4')">
+            <div style="position: absolute; inset: 0; background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);"></div>
+            <span style="position: relative; color: white; font-weight: bold; text-shadow: 0 2px 4px rgba(0,0,0,0.3);">Vert</span>
+          </button>
+          <button class="btn btn-secondary" style="padding: 8px; height: 60px; position: relative; overflow: hidden;" onclick="selectBanner('gradient5')">
+            <div style="position: absolute; inset: 0; background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);"></div>
+            <span style="position: relative; color: white; font-weight: bold; text-shadow: 0 2px 4px rgba(0,0,0,0.3);">Orange</span>
+          </button>
+          <button class="btn btn-secondary" style="padding: 8px; height: 60px; position: relative; overflow: hidden;" onclick="selectBanner('gradient6')">
+            <div style="position: absolute; inset: 0; background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);"></div>
+            <span style="position: relative; color: white; font-weight: bold; text-shadow: 0 2px 4px rgba(0,0,0,0.3);">Rouge</span>
+          </button>
+          <button class="btn btn-secondary" style="padding: 8px; height: 60px; position: relative; overflow: hidden; border: 2px solid #cbd5e1;" onclick="selectBanner('white')">
+            <div style="position: absolute; inset: 0; background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);"></div>
+            <span style="position: relative; color: #1e293b; font-weight: bold;">Blanc</span>
+          </button>
+          <button class="btn btn-secondary" style="padding: 8px; height: 60px; position: relative; overflow: hidden;" onclick="selectBanner('dark')">
+            <div style="position: absolute; inset: 0; background: linear-gradient(135deg, #1e293b 0%, #334155 100%);"></div>
+            <span style="position: relative; color: white; font-weight: bold; text-shadow: 0 2px 4px rgba(0,0,0,0.3);">Sombre</span>
+          </button>
+        </div>
+      </div>
+
+      <div style="margin-bottom: 16px;">
+        <small style="display: block; margin-bottom: 8px; font-weight: 600; color: #475569;">Couleur du fond</small>
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;">
+          <button class="btn btn-secondary" style="padding: 8px; height: 50px; position: relative; overflow: hidden;" onclick="selectBackground('bg1')">
+            <div style="position: absolute; inset: 0; background: linear-gradient(to bottom right, #f8fafc, #e2e8f0);"></div>
+            <span style="position: relative; color: #1e293b; font-weight: bold;">Clair</span>
+          </button>
+          <button class="btn btn-secondary" style="padding: 8px; height: 50px; position: relative; overflow: hidden;" onclick="selectBackground('bg2')">
+            <div style="position: absolute; inset: 0; background: linear-gradient(to bottom right, #ede9fe, #ddd6fe);"></div>
+            <span style="position: relative; color: #5b21b6; font-weight: bold;">Violet</span>
+          </button>
+          <button class="btn btn-secondary" style="padding: 8px; height: 50px; position: relative; overflow: hidden;" onclick="selectBackground('bg3')">
+            <div style="position: absolute; inset: 0; background: linear-gradient(to bottom right, #dbeafe, #bfdbfe);"></div>
+            <span style="position: relative; color: #1e40af; font-weight: bold;">Bleu</span>
+          </button>
+          <button class="btn btn-secondary" style="padding: 8px; height: 50px; position: relative; overflow: hidden;" onclick="selectBackground('bg4')">
+            <div style="position: absolute; inset: 0; background: linear-gradient(to bottom right, #d1fae5, #a7f3d0);"></div>
+            <span style="position: relative; color: #065f46; font-weight: bold;">Vert</span>
+          </button>
+          <button class="btn btn-secondary" style="padding: 8px; height: 50px; position: relative; overflow: hidden;" onclick="selectBackground('bg5')">
+            <div style="position: absolute; inset: 0; background: linear-gradient(to bottom right, #ffe4e6, #fecdd3);"></div>
+            <span style="position: relative; color: #9f1239; font-weight: bold;">Rose</span>
+          </button>
+          <button class="btn btn-secondary" style="padding: 8px; height: 50px; position: relative; overflow: hidden;" onclick="selectBackground('bg7')">
+            <div style="position: absolute; inset: 0; background: linear-gradient(to bottom right, #fee2e2, #fecaca);"></div>
+            <span style="position: relative; color: #991b1b; font-weight: bold;">Rouge</span>
+          </button>
+          <button class="btn btn-secondary" style="padding: 8px; height: 50px; position: relative; overflow: hidden;" onclick="selectBackground('bg6')">
+            <div style="position: absolute; inset: 0; background: linear-gradient(to bottom right, #1e293b, #0f172a);"></div>
+            <span style="position: relative; color: white; font-weight: bold;">Sombre</span>
+          </button>
+        </div>
+      </div>
+
+      <div style="margin-bottom: 16px;">
+        <small style="display: block; margin-bottom: 8px; font-weight: 600; color: #475569;">Couleur du texte</small>
+        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;">
+          <button class="btn btn-secondary" style="padding: 8px; background: white; border: 2px solid #e2e8f0;" onclick="selectTextColor('white')">
+            <span style="color: #1e293b; font-weight: bold;">Blanc</span>
+          </button>
+          <button class="btn btn-secondary" style="padding: 8px; background: #1e293b;" onclick="selectTextColor('black')">
+            <span style="color: white; font-weight: bold;">Noir</span>
+          </button>
+          <button class="btn btn-secondary" style="padding: 8px; background: #fee140;" onclick="selectTextColor('yellow')">
+            <span style="color: #854d0e; font-weight: bold;">Jaune</span>
+          </button>
+          <button class="btn btn-secondary" style="padding: 8px; background: #ef4444;" onclick="selectTextColor('red')">
+            <span style="color: white; font-weight: bold;">Rouge</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="btn-group">
+        <button class="btn btn-primary" id="saveBannerBtn" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+          Enregistrer
+        </button>
+        <button class="btn btn-secondary" id="cancelBannerBtn" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+          Fermer
+        </button>
+      </div>
+    </div>
+
+    <div class="content">
+      <!-- Statistiques -->
+      <div class="stats">
+        <div class="stat-row">
+          <span class="stat-label">Confirmations obligatoires</span>
+          <span class="stat-value" id="mandatoryStat">0/4</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="mandatoryProgress" style="width: 0%"></div>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Confirmations supplémentaires</span>
+          <span class="stat-value" id="optionalStat">0/3</span>
+        </div>
+      </div>
+
+      <!-- Section obligatoire -->
+      <div class="section mandatory">
+        <div class="section-header">
+          <h2 class="section-title">Confirmation obligatoire</h2>
+          <button class="add-btn" id="addMandatoryBtn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+          </button>
+        </div>
+        <div id="mandatoryAddForm" class="add-form hidden">
+          <input type="text" id="mandatoryInput" placeholder="Nouvelle confirmation obligatoire...">
+          <button class="btn btn-primary" id="addMandatorySubmit">Ajouter</button>
+        </div>
+        <div class="item-list" id="mandatoryList"></div>
+      </div>
+
+      <!-- Section optionnelle -->
+      <div class="section optional">
+        <div class="section-header">
+          <h2 class="section-title">Confirmation en plus</h2>
+          <button class="add-btn" id="addOptionalBtn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+          </button>
+        </div>
+        <div id="optionalAddForm" class="add-form hidden">
+          <input type="text" id="optionalInput" placeholder="Nouvelle confirmation optionnelle...">
+          <button class="btn btn-primary" id="addOptionalSubmit">Ajouter</button>
+        </div>
+        <div class="item-list" id="optionalList"></div>
+      </div>
+
+      <!-- Bouton reset -->
+      <button class="reset-btn" id="resetBtn">Réinitialiser les cases cochées</button>
+
+      <!-- Message de succès -->
+      <div id="successMessage" class="success-message hidden">
+        ✓ Toutes les confirmations obligatoires sont validées !
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // État de l'application
+    let state = {
+      items: {},
+      bannerGradient: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+      bgGradient: 'linear-gradient(to bottom right, #f8fafc, #e2e8f0)',
+      textColor: 'white',
+      darkMode: false,
+      bannerTitle: 'STAYFOCUSED',
+      bannerBadge: 'RIDA TRD',
+      mandatoryItems: [
+        { id: 'item1', text: "Journée à jamais fait + de 3% à contre tendance" },
+        { id: 'item2', text: "Liquidité prise en M5 ne rentrant pas dans les redflag" },
+        { id: 'item3', text: "Dernière bougie inversée" },
+        { id: 'item4', text: "Confirmation de l'OB" }
+      ],
+      optionalItems: [
+        { id: 'item5', text: "Prise d'une session" },
+        { id: 'item6', text: "Divergence RSI" },
+        { id: 'item7', text: "Tendance" }
+      ]
+    };
+
+    // Charger l'état depuis localStorage
+    function loadState() {
+      const saved = localStorage.getItem('rida-checklist-state');
+      if (saved) {
+        state = JSON.parse(saved);
+      }
+    }
+
+    // Sauvegarder l'état
+    function saveState() {
+      localStorage.setItem('rida-checklist-state', JSON.stringify(state));
+    }
+
+    // Icônes SVG
+    const circleIcon = `<svg class="checkbox-icon" viewBox="0 0 24 24" fill="none" stroke="#cbd5e1" stroke-width="2"><circle cx="12" cy="12" r="10"></circle></svg>`;
+    const checkIcon = (color) => `<svg class="checkbox-icon" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>`;
+    const trashIcon = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>`;
+
+    // Rendre un item
+    function renderItem(item, type) {
+      const isChecked = state.items[item.id] || false;
+      const color = type === 'mandatory' ? '#16a34a' : '#3b82f6';
+      
+      return `
+        <div class="item">
+          <label>
+            ${isChecked ? checkIcon(color) : circleIcon}
+            <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleItem('${item.id}')">
+            <span class="item-text ${isChecked ? 'checked' : ''}">${item.text}</span>
+          </label>
+          <button class="delete-btn" onclick="deleteItem('${item.id}', '${type}')" title="Supprimer">
+            ${trashIcon}
+          </button>
+        </div>
+      `;
+    }
+
+    // Mettre à jour l'affichage
+    function render() {
+      // Listes
+      document.getElementById('mandatoryList').innerHTML = state.mandatoryItems.map(item => renderItem(item, 'mandatory')).join('');
+      document.getElementById('optionalList').innerHTML = state.optionalItems.map(item => renderItem(item, 'optional')).join('');
+
+      // Textes de la bannière
+      document.getElementById('bannerTitle').textContent = state.bannerTitle;
+      document.getElementById('bannerBadge').textContent = state.bannerBadge;
+      document.getElementById('titleInput').value = state.bannerTitle;
+      document.getElementById('badgeInput').value = state.bannerBadge;
+
+      // Stats
+      const mandatoryChecked = state.mandatoryItems.filter(item => state.items[item.id]).length;
+      const mandatoryTotal = state.mandatoryItems.length;
+      const optionalChecked = state.optionalItems.filter(item => state.items[item.id]).length;
+      const optionalTotal = state.optionalItems.length;
+
+      document.getElementById('mandatoryStat').textContent = `${mandatoryChecked}/${mandatoryTotal}`;
+      document.getElementById('mandatoryStat').classList.toggle('complete', mandatoryChecked === mandatoryTotal);
+      
+      const progress = mandatoryTotal > 0 ? (mandatoryChecked / mandatoryTotal) * 100 : 0;
+      const progressBar = document.getElementById('mandatoryProgress');
+      progressBar.style.width = `${progress}%`;
+      progressBar.classList.toggle('complete', mandatoryChecked === mandatoryTotal);
+
+      document.getElementById('optionalStat').textContent = `${optionalChecked}/${optionalTotal}`;
+
+      // Message de succès
+      const showSuccess = mandatoryTotal > 0 && mandatoryChecked === mandatoryTotal;
+      document.getElementById('successMessage').classList.toggle('hidden', !showSuccess);
+
+      // Personnalisation
+      const banner = document.getElementById('banner');
+      banner.style.setProperty('--banner-gradient', state.bannerGradient);
+      document.body.style.setProperty('--bg-gradient', state.bgGradient);
+      banner.style.setProperty('--text-color', state.textColor);
+      
+      // Mode sombre
+      applyDarkMode();
+    }
+
+    // Appliquer le mode sombre
+    function applyDarkMode() {
+      if (state.darkMode) {
+        document.body.style.setProperty('--container-bg', '#0f172a');
+        document.body.style.setProperty('--content-text', '#f1f5f9');
+        document.body.style.setProperty('--stats-bg', '#1e293b');
+        document.body.style.setProperty('--stats-border', '#334155');
+        document.body.style.setProperty('--stat-label', '#cbd5e1');
+        document.body.style.setProperty('--stat-value', '#e2e8f0');
+        document.body.style.setProperty('--section-title', '#f8fafc');
+        document.body.style.setProperty('--item-hover', '#1e293b');
+        document.body.style.setProperty('--item-text', '#f1f5f9');
+        document.body.style.setProperty('--item-text-checked', '#94a3b8');
+        document.body.style.setProperty('--form-bg', '#1e293b');
+        document.body.style.setProperty('--form-border', '#334155');
+        document.body.style.setProperty('--form-label', '#cbd5e1');
+        document.body.style.setProperty('--form-input-bg', '#0f172a');
+        document.body.style.setProperty('--form-input-text', '#f1f5f9');
+        document.body.style.setProperty('--form-input-border', '#334155');
+        document.body.style.setProperty('--form-small', '#94a3b8');
+        document.body.style.setProperty('--add-form-bg', '#991b1b');
+        document.body.style.setProperty('--add-form-border', '#b91c1c');
+        document.body.style.setProperty('--add-form-bg-optional', '#1e3a8a');
+        document.body.style.setProperty('--add-form-border-optional', '#1e40af');
+        document.body.style.setProperty('--add-input-bg', '#0f172a');
+        document.body.style.setProperty('--add-input-text', '#f1f5f9');
+        document.body.style.setProperty('--reset-btn-bg', '#1e293b');
+        document.body.style.setProperty('--reset-btn-text', '#cbd5e1');
+        document.body.style.setProperty('--reset-btn-hover', '#334155');
+      } else {
+        document.body.style.setProperty('--container-bg', 'white');
+        document.body.style.setProperty('--content-text', '#1e293b');
+        document.body.style.setProperty('--stats-bg', '#f8fafc');
+        document.body.style.setProperty('--stats-border', '#e2e8f0');
+        document.body.style.setProperty('--stat-label', '#475569');
+        document.body.style.setProperty('--stat-value', '#64748b');
+        document.body.style.setProperty('--section-title', '#1e293b');
+        document.body.style.setProperty('--item-hover', '#f8fafc');
+        document.body.style.setProperty('--item-text', '#1e293b');
+        document.body.style.setProperty('--item-text-checked', '#64748b');
+        document.body.style.setProperty('--form-bg', '#f1f5f9');
+        document.body.style.setProperty('--form-border', '#e2e8f0');
+        document.body.style.setProperty('--form-label', '#475569');
+        document.body.style.setProperty('--form-input-bg', 'white');
+        document.body.style.setProperty('--form-input-text', '#1e293b');
+        document.body.style.setProperty('--form-input-border', '#cbd5e1');
+        document.body.style.setProperty('--form-small', '#64748b');
+        document.body.style.setProperty('--add-form-bg', '#fee2e2');
+        document.body.style.setProperty('--add-form-border', '#fecaca');
+        document.body.style.setProperty('--add-form-bg-optional', '#dbeafe');
+        document.body.style.setProperty('--add-form-border-optional', '#bfdbfe');
+        document.body.style.setProperty('--add-input-bg', 'white');
+        document.body.style.setProperty('--add-input-text', '#1e293b');
+        document.body.style.setProperty('--reset-btn-bg', '#f1f5f9');
+        document.body.style.setProperty('--reset-btn-text', '#475569');
+        document.body.style.setProperty('--reset-btn-hover', '#cbd5e1');
+      }
+    }
+
+    // Toggle checkbox
+    function toggleItem(id) {
+      state.items[id] = !state.items[id];
+      saveState();
+      render();
+    }
+
+    // Ajouter un item
+    function addItem(type) {
+      const input = document.getElementById(type + 'Input');
+      const text = input.value.trim();
+      if (!text) return;
+
+      const newItem = {
+        id: 'item_' + Date.now(),
+        text: text
+      };
+
+      if (type === 'mandatory') {
+        state.mandatoryItems.push(newItem);
+      } else {
+        state.optionalItems.push(newItem);
+      }
+
+      state.items[newItem.id] = false;
+      input.value = '';
+      document.getElementById(type + 'AddForm').classList.add('hidden');
+      saveState();
+      render();
+    }
+
+    // Supprimer un item
+    function deleteItem(id, type) {
+      if (type === 'mandatory') {
+        state.mandatoryItems = state.mandatoryItems.filter(item => item.id !== id);
+      } else {
+        state.optionalItems = state.optionalItems.filter(item => item.id !== id);
+      }
+      delete state.items[id];
+      saveState();
+      render();
+    }
+
+    // Reset
+    function resetChecks() {
+      state.items = {};
+      saveState();
+      render();
+    }
+
+    // Gestion de la personnalisation
+    const gradients = {
+      gradient1: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+      gradient2: 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)',
+      gradient3: 'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)',
+      gradient4: 'linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)',
+      gradient5: 'linear-gradient(135deg, #fa709a 0%, #fee140 100%)',
+      gradient6: 'linear-gradient(135deg, #ef4444 0%, #dc2626 100%)',
+      white: 'linear-gradient(135deg, #ffffff 0%, #ffffff 100%)',
+      dark: 'linear-gradient(135deg, #0f172a 0%, #1e293b 100%)'
+    };
+
+    const backgrounds = {
+      bg1: 'linear-gradient(to bottom right, #f8fafc, #e2e8f0)',
+      bg2: 'linear-gradient(to bottom right, #ede9fe, #ddd6fe)',
+      bg3: 'linear-gradient(to bottom right, #dbeafe, #bfdbfe)',
+      bg4: 'linear-gradient(to bottom right, #d1fae5, #a7f3d0)',
+      bg5: 'linear-gradient(to bottom right, #ffe4e6, #fecdd3)',
+      bg6: 'linear-gradient(to bottom right, #0f172a, #1e293b)',
+      bg7: 'linear-gradient(to bottom right, #dc2626, #ef4444)'
+    };
+
+    const textColors = {
+      white: 'white',
+      black: '#1e293b',
+      yellow: '#fef08a',
+      red: '#ef4444'
+    };
+
+    function selectBanner(gradientName) {
+      state.bannerGradient = gradients[gradientName];
+      saveState();
+      render();
+    }
+
+    function selectBackground(bgName) {
+      state.bgGradient = backgrounds[bgName];
+      saveState();
+      render();
+    }
+
+    function selectTextColor(colorName) {
+      state.textColor = textColors[colorName];
+      saveState();
+      render();
+    }
+
+    window.selectBanner = selectBanner;
+    window.selectBackground = selectBackground;
+    window.selectTextColor = selectTextColor;
+
+    document.getElementById('editBannerBtn').addEventListener('click', (e) => {
+      e.preventDefault();
+      document.getElementById('bannerForm').classList.remove('hidden');
+      document.getElementById('titleInput').value = state.bannerTitle;
+      document.getElementById('badgeInput').value = state.bannerBadge;
+    });
+
+    document.getElementById('saveBannerBtn').addEventListener('click', (e) => {
+      e.preventDefault();
+      state.bannerTitle = document.getElementById('titleInput').value.trim() || 'STAYFOCUSED';
+      state.bannerBadge = document.getElementById('badgeInput').value.trim() || 'RIDA TRD';
+      saveState();
+      render();
+      document.getElementById('bannerForm').classList.add('hidden');
+    });
+
+    document.getElementById('cancelBannerBtn').addEventListener('click', (e) => {
+      e.preventDefault();
+      document.getElementById('bannerForm').classList.add('hidden');
+    });
+
+    // Mode sombre
+    document.getElementById('toggleDarkMode').addEventListener('click', (e) => {
+      e.preventDefault();
+      state.darkMode = !state.darkMode;
+      saveState();
+      render();
+    });
+
+    // Gestion des formulaires d'ajout
+    document.getElementById('addMandatoryBtn').addEventListener('click', () => {
+      const form = document.getElementById('mandatoryAddForm');
+      form.classList.toggle('hidden');
+      if (!form.classList.contains('hidden')) {
+        document.getElementById('mandatoryInput').focus();
+      }
+    });
+
+    document.getElementById('addOptionalBtn').addEventListener('click', () => {
+      const form = document.getElementById('optionalAddForm');
+      form.classList.toggle('hidden');
+      if (!form.classList.contains('hidden')) {
+        document.getElementById('optionalInput').focus();
+      }
+    });
+
+    document.getElementById('addMandatorySubmit').addEventListener('click', () => addItem('mandatory'));
+    document.getElementById('addOptionalSubmit').addEventListener('click', () => addItem('optional'));
+
+    document.getElementById('mandatoryInput').addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') addItem('mandatory');
+    });
+
+    document.getElementById('optionalInput').addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') addItem('optional');
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', resetChecks);
+
+    // Initialisation
+    loadState();
+    render();
+  </script>
+</body>
+</html>
